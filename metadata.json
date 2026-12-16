@@ -1,0 +1,8 @@
+{
+  "name": "Espresso · Commercial Growth Proposal by Rex Media",
+  "description": "Bespoke 8 chapter commercial growth proposal prepared by Rex Media for Espresso coffeehouse chain in Karachi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
