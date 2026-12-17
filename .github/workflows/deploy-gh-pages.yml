@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - master
   workflow_dispatch:
 
 permissions:
@@ -13,7 +14,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-progress: false
+  cancel-in-progress: false
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -35,6 +36,15 @@ jobs:
 
       - name: Build static bundle
         run: npm run build
+
+      - name: Verify production build output
+        run: |
+          test -f dist/index.html
+          test -f dist/404.html
+          test -f dist/CNAME
+          test -f dist/.nojekyll
+          test -f dist/assets/brand/rex-media-logo-light.png
+          test -f dist/assets/brand/rex-media-logo-dark.png
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
